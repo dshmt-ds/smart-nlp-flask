@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBC News NLP Analyzer</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>
+            <i class="fa-solid fa-newspaper"></i>
+            BBC News NLP Analyzer
+        </h1>
+        <p>
+            Information Retrieval, NLP,
+            TF-IDF, Cosine Similarity,
+            dan Topic Modeling
+        </p>
+    </div>
+
+    <!-- FEATURE GRID -->
+    <div class="grid">
+        <!-- PREPROCESS -->
+        <div class="card">
+            <div class="badge">
+                NLP Processing
+            </div>
+            <h2>
+                <i class="fa-solid fa-filter"></i>
+                Text Preprocessing
+            </h2>
+
+            <form action="/preprocess" method="POST">
+                <textarea
+                    name="text"
+                    rows="8"
+                    placeholder="Masukkan text untuk preprocessing..."
+                ></textarea>
+                <button type="submit">
+                    <i class="fa-solid fa-gears"></i>
+                    Process Text
+                </button>
+            </form>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="card">
+            <div class="badge">
+                Search Engine
+            </div>
+            <h2>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search News
+            </h2>
+
+            <form action="/search" method="POST">
+                <input type="text" name="query" placeholder="Cari berita..." >
+                <button type="submit">
+                    <i class="fa-solid fa-search"></i>
+                    Search
+                </button>
+            </form>
+            <br>
+            <a href="/topics" class="topic-link" >
+                <i class="fa-solid fa-chart-simple"></i>
+                Show Topics
+            </a>
+        </div>
+    </div>
+
+    <!-- DATASET -->
+    <div class="card">
+        <div class="badge">
+            Dataset Preview
+        </div>
+        <h2>
+            <i class="fa-solid fa-database"></i>
+            BBC News Dataset
+        </h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th width="35%"> Title </th>
+                    <th> Description </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td><strong> {{ row.title }} </strong></td>
+                    <td>{{ row.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>
+            Built with Flask, NLP,
+            TF-IDF & LDA Topic Modeling
+        </p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Preprocessing Result</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" >
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1><i class="fa-solid fa-filter"></i> Preprocessing Result </h1>
+        <p>
+            Hasil preprocessing text menggunakan
+            NLP cleaning dan stemming
+        </p>
+    </div>
+
+    <!-- ORIGINAL TEXT -->
+    <div class="card">
+        <div class="badge">
+            Original Text
+        </div>
+        <h3>
+            <i class="fa-solid fa-file-lines"></i>
+            Original Input
+        </h3>
+        <p>
+            {{ original }}
+        </p>
+    </div>
+
+    <!-- CLEAN TEXT -->
+    <div class="card">
+        <div class="badge">
+            Clean Text
+        </div>
+        <h3>
+            <i class="fa-solid fa-broom"></i>
+            NLP Processed Text
+        </h3>
+        <p class="clean-text">
+            {{ clean }}
+        </p>
+    </div>
+
+    <!-- BUTTON -->
+    <div class="footer">
+        <a href="/" class="btn" >
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Home
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

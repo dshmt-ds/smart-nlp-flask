@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Search Result</title>
+    <!-- GOOGLE FONT -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search Result
+        </h1>
+        <p>
+            Hasil pencarian dokumen menggunakan
+            TF-IDF dan Cosine Similarity
+        </p>
+    </div>
+    <!-- QUERY -->
+    <div class="query-box">
+        <h2>
+            <i class="fa-solid fa-search"></i>
+            Search Query
+        </h2>
+        <div class="query-text">
+            {{ query }}
+        </div>
+    </div>
+    <!-- RESULTS -->
+    {% if results %}
+        {% for result in results %}
+        <div class="result-card">
+            <h2 class="result-title">
+                <i class="fa-solid fa-newspaper"></i>
+                {{ result.title }}
+            </h2>
+            <p class="result-description">
+                {{ result.description }}
+            </p>
+            <div class="score-box">
+                <i class="fa-solid fa-chart-line"></i>
+                Similarity Score:
+                {{ result.score }}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            <i class="fa-solid fa-circle-xmark"></i>
+            Data tidak ditemukan
+        </div>
+    {% endif %}
+    <!-- BUTTON -->
+    <a
+        href="/"
+        class="btn"
+    >
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
+</div>
+</body>
+</html>

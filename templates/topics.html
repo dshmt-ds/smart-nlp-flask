@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Topic Modeling</title>
+    <!-- GOOGLE FONT -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>
+            <i class="fa-solid fa-chart-simple"></i>
+            LDA Topic Modeling
+        </h1>
+        <p>
+            Analisis topik berita menggunakan
+            Latent Dirichlet Allocation (LDA)
+        </p>
+    </div>
+    <!-- INFO -->
+    <div class="info-box">
+        <p>
+            Topic Modeling digunakan untuk menemukan
+            pola dan kelompok kata yang sering muncul
+            pada dataset berita BBC News menggunakan
+            algoritma <strong>Latent Dirichlet Allocation (LDA)</strong>.
+        </p>
+    </div>
+
+    <!-- TOPICS -->
+    {% for topic in topics %}
+    <div class="topic-card">
+        <div class="topic-number">
+            <i class="fa-solid fa-layer-group"></i>
+            Topic {{ topic.topic }}
+        </div>
+        <h2 class="topic-title">
+            Topik {{ topic.topic }}
+        </h2>
+        <div class="topic-words">
+            {% for word in topic.words.split(',') %}
+                <span class="word-badge">
+                    {{ word.strip() }}
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+    <!-- BUTTON -->
+    <a
+        href="/"
+        class="btn"
+    >
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
+</div>
+</body>
+</html>
